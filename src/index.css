@@ -1,0 +1,138 @@
+/* =========================================================
+   DESIGN TOKENS & GLOBAL RESET (Optimized for iOS & Mobile)
+   ========================================================= */
+
+:root {
+  /* Soft Pastel Luxury Palette */
+  --bg-primary: #FAF7F2;      /* Warm Ivory / Cream */
+  --bg-secondary: #F4EBE6;    /* Gentle Warm Linen */
+  --bg-card: rgba(255, 253, 250, 0.85);
+  --bg-glass: rgba(255, 255, 255, 0.72);
+  --bg-parchment: #FDFBF7;
+
+  --color-blush: #F4E3E2;     /* Blush Pink */
+  --color-rose: #C27D80;      /* Dusty Rose */
+  --color-rose-deep: #9E595D;  /* Deep Dusty Rose */
+  --color-peach: #FCECE2;     /* Soft Peach */
+  --color-gold: #C5A059;      /* Champagne Gold */
+  --color-gold-light: #E8D3A7;/* Light Gold */
+  --color-sage: #D5E0D5;      /* Very Light Sage Green */
+  --color-sage-dark: #6C856C; /* Botanical Sage */
+
+  --text-main: #2D2323;       /* Deep Charcoal Espresso */
+  --text-muted: #6E5F5F;      /* Soft Warm Gray */
+  --text-light: #968686;      /* Subtle Caption Gray */
+  --text-accent: #C5A059;     /* Champagne Gold Accent */
+
+  /* Borders & Shadows */
+  --border-subtle: rgba(197, 160, 89, 0.22);
+  --border-glass: rgba(255, 255, 255, 0.6);
+  --shadow-soft: 0 12px 36px -8px rgba(160, 120, 120, 0.09);
+  --shadow-glass: 0 8px 32px 0 rgba(197, 160, 89, 0.12);
+  --shadow-hover: 0 20px 45px -10px rgba(186, 120, 122, 0.18);
+  --shadow-deep: 0 25px 60px -15px rgba(50, 30, 30, 0.15);
+
+  /* Fonts */
+  --font-serif: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-script: 'Alex Brush', 'Great Vibes', cursive;
+
+  /* Transitions */
+  --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-bounce: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  line-height: 1.7;
+  overflow-x: hidden;
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: -webkit-fill-available;
+  min-height: 100dvh;
+  -webkit-overflow-scrolling: touch;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(244, 227, 226, 0.4) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(248, 235, 220, 0.4) 0px, transparent 50%),
+    radial-gradient(at 50% 50%, rgba(253, 251, 247, 0.6) 0px, transparent 70%),
+    radial-gradient(at 0% 100%, rgba(213, 224, 213, 0.3) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(244, 227, 226, 0.4) 0px, transparent 50%);
+  background-attachment: fixed;
+}
+
+/* Background Canvas Overlay */
+.particles-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Base Headings & Typography */
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  color: var(--text-main);
+  letter-spacing: -0.01em;
+}
+
+p {
+  color: var(--text-muted);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: var(--font-sans);
+  outline: none;
+  touch-action: manipulation;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
+::selection {
+  background: rgba(194, 125, 128, 0.25);
+  color: var(--text-main);
+}
