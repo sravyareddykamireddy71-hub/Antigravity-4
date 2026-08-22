@@ -8,19 +8,19 @@
 export const siteConfig = {
   // 1. Couple & Milestone Details
   couple: {
-    husband: "Mahi", // Brother's Name
-    wife: "Harika",     // Sister-in-Law's Name
+    husband: "Annu", // Brother's Name
+    wife: "Vadhina",     // Sister-in-Law's Name
     weddingDate: "2024-08-23", // YYYY-MM-DD format (used for live day counter)
     formattedWeddingDate: "August 23, 2024",
     anniversaryYear: 2,
     location: "Under the Golden Sunset",
-    babyDueSeason: "Winter 2026", // e.g. "Coming This Winter", "Autumn 2026"
+    babyDueSeason: "November", // e.g. "Coming This Winter", "Autumn 2026"
     authorSignature: "With endless love & blessings, Your Loving Family", // Signature at the bottom
   },
 
   // 2. Hero Section Content
   hero: {
-    tagline: "Two Years of Us",
+    tagline: "Two Years of You",
     subtitle: "Two beautiful years of love, laughter, and memories...",
     newChapterNotice: "And now, a beautiful new chapter begins.",
     mainPhoto: "rec.jpeg",
@@ -133,7 +133,7 @@ export const siteConfig = {
   // 5. Love Letter Section
   loveLetter: {
     heading: "For the Two of You",
-    recipient: "Dear Mahi & Harika,",
+    recipient: "Dear Annu & Vadhina,",
     paragraphs: [
       "Two years may sound like a short chapter on a calendar, but in those two years you've created a lifetime of little moments — the sudden bursts of laughter, the comforting quiet conversations after long days, the spontaneous road trips, and all the silly, tender rituals that make your story uniquely yours.",
       "Watching the two of you navigate life together with so much mutual respect, patience, and unwavering tenderness has been a joy for all of us. You make love look gentle, grounded, and truly effortless.",
