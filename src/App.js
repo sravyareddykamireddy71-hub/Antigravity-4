@@ -23,7 +23,16 @@ function App() {
   const [isPersonalizeOpen, setIsPersonalizeOpen] = useState(false);
 
   // Unified Romantic Background Audio
-  const { isPlaying: isPlayingMusic, toggleMusic, AudioElement } = useRomanticAudio(siteConfig.audio);
+  const {
+    isPlaying: isPlayingMusic,
+    toggleMusic,
+    volume,
+    setVolume,
+    isMuted,
+    toggleMute,
+    AudioElement,
+    audioTitle,
+  } = useRomanticAudio(siteConfig.audio);
 
   const goToChapter = useCallback((index) => {
     if (index === currentChapter || index < 0 || index >= CHAPTERS.length) return;
@@ -101,7 +110,15 @@ function App() {
   const renderCurrentChapter = () => {
     switch (currentChapter) {
       case 0:
-        return <Hero couple={couple} hero={siteConfig.hero} onNext={handleNext} />;
+        return (
+          <Hero
+            couple={couple}
+            hero={siteConfig.hero}
+            onNext={handleNext}
+            isPlayingMusic={isPlayingMusic}
+            onToggleMusic={toggleMusic}
+          />
+        );
       case 1:
         return (
           <StoryTimeline
@@ -221,6 +238,11 @@ function App() {
       <MusicButton
         isPlaying={isPlayingMusic}
         onToggle={toggleMusic}
+        volume={volume}
+        onVolumeChange={setVolume}
+        isMuted={isMuted}
+        onToggleMute={toggleMute}
+        title={audioTitle}
       />
       <PersonalizeDrawer
         currentCouple={couple}

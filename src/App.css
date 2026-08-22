@@ -244,6 +244,25 @@
   box-shadow: 0 4px 16px rgba(163, 84, 88, 0.35);
 }
 
+.btn-nav-icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-nav-label {
+  line-height: 1;
+}
+
+.dock-tool-icon {
+  flex-shrink: 0;
+}
+
+.dock-tool-label {
+  line-height: 1;
+}
+
 /* Center Interactive Capsule */
 .chapter-capsule-trigger {
   flex: 1;
@@ -255,7 +274,7 @@
   background: rgba(255, 255, 255, 0.65);
   border: 1px solid rgba(212, 175, 55, 0.2);
   border-radius: 999px;
-  padding: 4px 10px;
+  padding: 4px 12px;
   cursor: pointer;
   transition: var(--transition-smooth);
   min-width: 0;
@@ -277,10 +296,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 5px;
   width: 100%;
   white-space: nowrap;
   overflow: hidden;
+  min-width: 0;
 }
 
 .capsule-num {
@@ -291,6 +311,13 @@
   flex-shrink: 0;
 }
 
+.capsule-dot {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  opacity: 0.45;
+  flex-shrink: 0;
+}
+
 .capsule-title {
   font-size: 0.76rem;
   font-weight: 600;
@@ -298,6 +325,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  min-width: 0;
 }
 
 .capsule-arrow {
@@ -981,6 +1009,47 @@
 
 .btn-primary-elegant:hover .btn-arrow {
   transform: translateX(4px);
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+.btn-hero-music-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 24px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  color: var(--color-rose-deep);
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  box-shadow: 0 4px 16px rgba(186, 120, 122, 0.12);
+}
+
+.btn-hero-music-pill:hover {
+  background: #ffffff;
+  transform: translateY(-2px);
+  border-color: var(--color-gold);
+  box-shadow: 0 8px 24px rgba(186, 120, 122, 0.22);
+}
+
+.btn-hero-music-pill.active {
+  background: linear-gradient(135deg, rgba(255, 250, 245, 0.95), rgba(250, 230, 227, 0.95));
+  border-color: var(--color-rose);
+  color: var(--color-rose-deep);
+  box-shadow: 0 0 20px rgba(186, 120, 122, 0.28);
 }
 
 .hero-scroll-indicator {
@@ -2135,6 +2204,90 @@
   bottom: 24px;
   right: 24px;
   z-index: 99;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.music-popup-panel {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  right: 0;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  box-shadow: 0 12px 32px rgba(186, 120, 122, 0.22), 0 4px 12px rgba(0, 0, 0, 0.04);
+  border-radius: 16px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 200px;
+  z-index: 100;
+  animation: fadeInPopup 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fadeInPopup {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.music-track-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-rose-deep);
+}
+
+.music-track-icon {
+  font-size: 0.85rem;
+}
+
+.music-track-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 160px;
+}
+
+.music-panel-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.music-panel-btn {
+  background: rgba(244, 227, 226, 0.5);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  cursor: pointer;
+  color: var(--color-rose-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  border-radius: 8px;
+  transition: var(--transition-smooth);
+}
+
+.music-panel-btn:hover {
+  background: #ffffff;
+  transform: scale(1.05);
+}
+
+.music-volume-slider {
+  flex: 1;
+  accent-color: var(--color-rose-deep);
+  height: 4px;
+  cursor: pointer;
+  border-radius: 2px;
 }
 
 .music-toggle-btn {
@@ -2142,48 +2295,60 @@
   align-items: center;
   gap: 8px;
   background: var(--bg-glass);
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur(14px);
   border: 1px solid var(--border-glass);
   box-shadow: var(--shadow-glass);
   padding: 10px 18px;
   border-radius: 999px;
   color: var(--text-main);
   font-size: 0.85rem;
-  font-weight: 500;
+  font-weight: 600;
+  cursor: pointer;
   transition: var(--transition-smooth);
+}
+
+.music-icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-rose-deep);
 }
 
 .music-toggle-btn:hover {
   background: #fff;
   transform: translateY(-2px);
   box-shadow: var(--shadow-hover);
+  border-color: var(--color-gold);
 }
 
 .music-toggle-btn.playing {
-  border-color: var(--color-gold);
+  border-color: var(--color-rose);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(248, 231, 229, 0.95));
   color: var(--color-rose-deep);
+  box-shadow: 0 6px 20px rgba(186, 120, 122, 0.25);
 }
 
 .music-wave-bars {
   display: flex;
   align-items: flex-end;
-  gap: 2px;
-  height: 12px;
+  gap: 2.5px;
+  height: 14px;
 }
 
 .wave-bar {
   width: 2.5px;
-  background: var(--color-rose);
+  background: var(--color-rose-deep);
   border-radius: 2px;
   animation: wavePulse 1.2s infinite ease-in-out;
 }
 
 .wave-bar:nth-child(1) { height: 6px; animation-delay: 0s; }
-.wave-bar:nth-child(2) { height: 12px; animation-delay: 0.2s; }
-.wave-bar:nth-child(3) { height: 8px; animation-delay: 0.4s; }
+.wave-bar:nth-child(2) { height: 14px; animation-delay: 0.2s; }
+.wave-bar:nth-child(3) { height: 9px; animation-delay: 0.4s; }
+.wave-bar:nth-child(4) { height: 12px; animation-delay: 0.15s; }
 
 @keyframes wavePulse {
-  0%, 100% { transform: scaleY(0.4); }
+  0%, 100% { transform: scaleY(0.35); }
   50% { transform: scaleY(1); }
 }
 
@@ -2441,41 +2606,115 @@
     display: none !important;
   }
 
+  /* Mobile Bottom Navigation Dock - Icon-Only & Auto-Fitting Capsule */
   .chapter-controls-container {
-    bottom: max(12px, calc(env(safe-area-inset-bottom) + 6px));
+    bottom: max(12px, calc(env(safe-area-inset-bottom) + 8px));
     padding: 0 10px;
+    width: 100%;
+    box-sizing: border-box;
   }
 
   .chapter-controls-glass {
     padding: 5px 8px;
     gap: 6px;
-    max-width: 440px;
+    max-width: 520px;
+    width: 100%;
+    box-sizing: border-box;
+    box-shadow: 0 10px 30px -4px rgba(186, 120, 122, 0.25), 0 4px 14px rgba(0, 0, 0, 0.05);
   }
 
-  .dock-tool-btn {
-    height: 36px;
-    min-width: 36px;
-    padding: 0 8px;
-    font-size: 0.72rem;
+  /* Hide text labels on mobile for clean iconic presentation */
+  .dock-tool-label,
+  .btn-nav-label {
+    display: none !important;
   }
 
+  /* Elegant circular icon touch targets */
+  .dock-tool-btn,
   .btn-chapter-nav {
-    height: 36px;
-    padding: 0 10px;
-    font-size: 0.75rem;
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    max-width: 38px;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+    gap: 0 !important;
   }
 
+  .dock-tool-icon,
+  .btn-nav-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Center Chapter Capsule dynamically takes full middle space */
   .chapter-capsule-trigger {
-    padding: 3px 8px;
-    max-width: 170px;
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: none;
+    height: 38px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .capsule-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 100%;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
   }
 
   .capsule-num {
-    font-size: 0.68rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    flex-shrink: 0;
+  }
+
+  .capsule-dot {
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    opacity: 0.45;
+    flex-shrink: 0;
   }
 
   .capsule-title {
-    font-size: 0.72rem;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--text-main);
+    text-align: center;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .capsule-arrow {
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    opacity: 0.7;
+    flex-shrink: 0;
+    margin-left: 1px;
+  }
+
+  .capsule-progress-track {
+    width: 100%;
+    height: 3px;
   }
 
   .section-container {
@@ -2616,38 +2855,52 @@
     font-size: 0.84rem;
   }
 
+  .chapter-controls-container {
+    padding: 0 6px;
+    bottom: max(10px, calc(env(safe-area-inset-bottom) + 4px));
+  }
+
   .chapter-controls-glass {
-    padding: 4px 6px;
+    padding: 4px 5px;
     gap: 4px;
   }
 
-  .dock-tool-btn {
+  .dock-tool-btn,
+  .btn-chapter-nav {
+    width: 34px;
     height: 34px;
     min-width: 34px;
-    padding: 0 6px;
+    max-width: 34px;
   }
 
-  .dock-tool-label {
-    display: none;
-  }
-
-  .btn-chapter-nav {
-    height: 34px;
-    padding: 0 8px;
-    font-size: 0.72rem;
+  .btn-nav-icon,
+  .dock-tool-icon {
+    transform: scale(0.92);
   }
 
   .chapter-capsule-trigger {
+    height: 34px;
     padding: 2px 6px;
-    max-width: 140px;
+  }
+
+  .capsule-meta-row {
+    gap: 3px;
+  }
+
+  .capsule-dot {
+    display: none;
   }
 
   .capsule-num {
-    font-size: 0.65rem;
+    font-size: 0.68rem;
   }
 
   .capsule-title {
-    font-size: 0.68rem;
+    font-size: 0.70rem;
+  }
+
+  .capsule-arrow {
+    font-size: 0.6rem;
   }
 }
 

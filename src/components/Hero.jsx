@@ -1,8 +1,15 @@
 import React from 'react';
-import { BotanicalBranch, SparkleIcon } from './Icons';
+import { BotanicalBranch, SparkleIcon, MusicNoteIcon } from './Icons';
 import { getAssetUrl } from '../utils/assets';
 
-export const Hero = ({ couple, hero, onNext }) => {
+export const Hero = ({ couple, hero, onNext, isPlayingMusic, onToggleMusic }) => {
+  const handleStartStory = () => {
+    if (!isPlayingMusic && onToggleMusic) {
+      onToggleMusic();
+    }
+    onNext();
+  };
+
   return (
     <section id="hero" className="chapter-view hero-section">
       {/* Decorative Botanical Corner Accents */}
@@ -63,12 +70,23 @@ export const Hero = ({ couple, hero, onNext }) => {
           </div>
         </div>
 
-        {/* Action Button: Evolves to Chapter 2 */}
+        {/* Action Buttons */}
         <div className="hero-actions animate-actions">
-          <button onClick={onNext} className="btn-primary-elegant">
+          <button onClick={handleStartStory} className="btn-primary-elegant">
             <span>Begin Our Story</span>
             <span className="btn-arrow">→</span>
           </button>
+          {onToggleMusic && (
+            <button
+              onClick={onToggleMusic}
+              className={`btn-hero-music-pill ${isPlayingMusic ? 'active' : ''}`}
+              title={isPlayingMusic ? "Pause Music" : "Play Romantic Music"}
+              aria-label={isPlayingMusic ? "Pause Music" : "Play Romantic Music"}
+            >
+              <MusicNoteIcon size={16} />
+              <span>{isPlayingMusic ? "Music Playing ♪" : "Play Music ♪"}</span>
+            </button>
+          )}
         </div>
       </div>
     </section>

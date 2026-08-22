@@ -12,6 +12,6 @@ beforeEach(() => {
 
 test('renders anniversary celebration elements', () => {
   render(<App />);
-  const headingElement = screen.getByText(/Two Years of Us/i);
-  expect(headingElement).toBeInTheDocument();
+  const elements = screen.getAllByText(/Two Years of Us/i);
+  expect(elements.length).toBeGreaterThan(0);
 });

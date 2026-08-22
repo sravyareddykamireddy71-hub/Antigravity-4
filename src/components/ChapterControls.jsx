@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import {
   ChevronLeftIcon,
   ChevronRightIcon,
+  RotateCcwIcon,
   SparkleIcon,
   MusicNoteIcon,
   CloseIcon,
@@ -39,7 +40,7 @@ export const ChapterControls = ({
               aria-label="Customize Names and Details"
               title="Customize Names"
             >
-              <SparkleIcon size={17} className="dock-tool-icon" />
+              <SparkleIcon size={18} className="dock-tool-icon" />
               <span className="dock-tool-label">Names</span>
             </button>
           )}
@@ -52,7 +53,7 @@ export const ChapterControls = ({
             aria-label="Previous chapter"
             title={isFirst ? "First chapter" : "Previous chapter"}
           >
-            <ChevronLeftIcon size={18} />
+            <ChevronLeftIcon size={18} className="btn-nav-icon" />
             <span className="btn-nav-label">Prev</span>
           </button>
 
@@ -67,6 +68,7 @@ export const ChapterControls = ({
               <span className="capsule-num">
                 {currentChapter + 1}/{CHAPTERS.length}
               </span>
+              <span className="capsule-dot">•</span>
               <span className="capsule-title">
                 {CHAPTERS[currentChapter].title}
               </span>
@@ -90,9 +92,13 @@ export const ChapterControls = ({
             title={isLast ? "Restart Story" : "Go to next chapter"}
           >
             <span className="btn-nav-label">
-              {isLast ? "Restart ↺" : "Next"}
+              {isLast ? "Restart" : "Next"}
             </span>
-            {!isLast && <ChevronRightIcon size={18} />}
+            {isLast ? (
+              <RotateCcwIcon size={17} className="btn-nav-icon restart-icon" />
+            ) : (
+              <ChevronRightIcon size={18} className="btn-nav-icon" />
+            )}
           </button>
 
           {/* Mobile Dock Right Action: Music */}
@@ -103,7 +109,7 @@ export const ChapterControls = ({
               aria-label={isPlayingMusic ? "Pause background music" : "Play soft background music"}
               title={isPlayingMusic ? "Music Playing (Tap to Pause)" : "Play Music"}
             >
-              <MusicNoteIcon size={17} className="dock-tool-icon" />
+              <MusicNoteIcon size={18} className="dock-tool-icon" />
               {isPlayingMusic ? (
                 <div className="dock-wave-bars">
                   <span className="dock-wave" />
